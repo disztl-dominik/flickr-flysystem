@@ -37,7 +37,18 @@ class FlickrAdapter implements FilesystemAdapter
 
     public function read(string $path): string
     {
-        return "";
+        // https://www.flickr.com/services/api/misc.urls.html
+
+        try {
+            $info = $this->client->request('flickr.photos.getInfo', [
+                'api_key' => env('FLICKR_KEY'),
+                'photo_id' => $path,
+            ]);
+
+            return "https://live.staticflickr.com/" . $info["server"] . "/" . $info["id"] . "_" . $info["secret"] . ".jpg";
+        } catch (\Exception $e) {
+            throw UnableToReadFile::fromLocation($path, $e->getMessage());
+        }
     }
 
     public function readStream(string $path)
@@ -67,17 +78,17 @@ class FlickrAdapter implements FilesystemAdapter
 
     public function setVisibility(string $path, string $visibility): void
     {
-        //
+        // Flickr nem kezeli a visible / private módosítást itt
     }
 
     public function deleteDirectory(string $path): void
     {
-        //
+        // Flickr nem támogat könyvtárakat
     }
 
     public function createDirectory(string $path, Config $config): void
     {
-        //
+        // Flickr nem támogat könyvtárakat
     }
 
     public function mimeType(string $path): FileAttributes
