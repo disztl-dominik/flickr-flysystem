@@ -1,0 +1,27 @@
+{
+    "name": "kacsa/flickr-flysystem",
+    "description": "flickr-flysystem",
+    "type": "library",
+    "autoload": {
+        "psr-4": {
+            "Kacsa\\FlickrFlysystem\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Kacsa\\FlickrFlysystem\\FlickrServiceProvider"
+            ]
+        }
+    },
+    "authors": [
+        {
+            "name": "kacsa"
+        }
+    ],
+    "version": "1.0.0",
+    "minimum-stability": "stable",
+    "require": {
+
+    }
+}
